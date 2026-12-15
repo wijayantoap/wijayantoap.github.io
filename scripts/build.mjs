@@ -6,6 +6,7 @@ const outputDir = resolve(projectRoot, "dist/server");
 
 const assetSpecs = [
   ["/", "index.html", "text/html; charset=utf-8", false],
+  ["/resume.html", "resume.html", "text/html; charset=utf-8", false],
   ["/index.html", "index.html", "text/html; charset=utf-8", false],
   ["/css/main.css", "css/main.css", "text/css; charset=utf-8", false],
   ["/js/main.js", "js/main.js", "text/javascript; charset=utf-8", false],
@@ -54,6 +55,26 @@ const assetSpecs = [
   ["/assets/objects/airasia-car.png", "assets/objects/airasia-car.png", "image/png", true],
   ["/assets/objects/lottie-object.png", "assets/objects/lottie-object.png", "image/png", true]
 ];
+
+const phaseTypes = {
+  js: "text/javascript; charset=utf-8",
+  css: "text/css; charset=utf-8",
+  svg: "image/svg+xml",
+  webp: "image/webp",
+  jpg: "image/jpeg",
+  woff2: "font/woff2",
+  txt: "text/plain; charset=utf-8"
+};
+
+for (const folder of ["assets/phase", "assets/phase/fonts"]) {
+  for (const file of await readdir(resolve(projectRoot, folder), { withFileTypes: true })) {
+    if (!file.isFile() || file.name.startsWith(".")) continue;
+    const path = folder + "/" + file.name;
+    const ext = file.name.split(".").pop();
+    if (!phaseTypes[ext]) throw new Error("Unknown Phase asset type: " + path);
+    assetSpecs.push(["/" + path, path, phaseTypes[ext], ["webp", "jpg", "woff2"].includes(ext)]);
+  }
+}
 
 const assets = {};
 

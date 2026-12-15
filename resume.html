@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Wijayanto Abdurrahman Prawirodirjo — Frontend Engineer</title>
+    <link href="/assets/phase/base.css" rel="stylesheet" />
+    <script src="/assets/phase/content.js"></script>
+    <style>
+      :root {
+        color: #141c29;
+        background: #eef0f1;
+      }
+      body {
+        font:
+          16px/1.5 DM,
+          sans-serif;
+      }
+      main,
+      nav {
+        width: min(94%, 940px);
+        margin: 0 auto;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding: 21px 0;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      nav button {
+        border-radius: 5px;
+        color: #fff;
+        background: #192b45;
+        padding: 9px 16px;
+      }
+      main {
+        padding: clamp(22px, 5vw, 62px);
+        margin-bottom: 32px;
+        background: white;
+        box-shadow: 0 4px 30px #2435440c;
+      }
+      h1 {
+        font-size: clamp(24px, 4vw, 39px);
+        line-height: 1.1;
+        letter-spacing: -0.048em;
+      }
+      h2 {
+        color: #17496c;
+        font: 500 14px/1.2 Mono;
+        letter-spacing: 0.09em;
+        text-transform: uppercase;
+        padding: 0 0 6px;
+        margin: 24px 0 8px;
+        border-bottom: 1px solid #8295a7;
+      }
+      strong {
+        display: block;
+        font-size: 1.12em;
+        margin: 4px 0;
+        font-weight: 600;
+      }
+      aside,
+      header {
+        display: flex;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 0.2em 1em;
+      }
+      aside {
+        color: #425163;
+        font-size: 0.93em;
+        margin: 8px 0 14px;
+      }
+      a {
+        color: #123c70;
+        text-decoration: underline;
+        text-underline-offset: 0.2em;
+      }
+      article {
+        margin: 13px 0;
+        break-inside: avoid;
+      }
+      h3 {
+        font-size: 1em;
+        font-weight: 750;
+      }
+      time {
+        margin-left: auto;
+        color: #354359;
+        font-size: 0.92em;
+      }
+      p {
+        color: #253346;
+        margin: 4px 0;
+      }
+      section {
+        margin-top: 8px;
+      }
+      b {
+        font-weight: 700;
+      }
+      @media (max-width: 730px) {
+        body {
+          font-size: 15px;
+        }
+        time {
+          margin: 0;
+        }
+        nav {
+          font-size: 13px;
+        }
+        nav button {
+          padding: 8px 11px;
+        }
+        h3 {
+          width: 100%;
+        }
+        article {
+          margin: 17px 0;
+        }
+        aside {
+          gap: 5px 15px;
+        }
+      }
+      @page {
+        size: A4;
+        margin: 13mm 15mm;
+      }
+      @media print {
+        :root,
+        body {
+          background: white;
+        }
+        body {
+          font:
+            10pt/1.29 DM,
+            Arial,
+            sans-serif;
+        }
+        nav {
+          display: none;
+        }
+        main {
+          padding: 0;
+          margin: 0;
+          width: 100%;
+          box-shadow: none;
+        }
+        h1 {
+          font-size: 20pt;
+        }
+        aside {
+          margin: 4pt 0 7pt;
+          gap: 2pt 12pt;
+        }
+        article {
+          margin: 6pt 0;
+        }
+        h2 {
+          font-size: 9.4pt;
+          margin: 11pt 0 4pt;
+          padding-bottom: 3pt;
+        }
+        h3 {
+          width: auto;
+        }
+        time {
+          margin-left: auto;
+        }
+        p {
+          margin: 2pt 0;
+        }
+        a {
+          text-decoration: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a href="/">← Portfolio</a
+      ><button onclick="window.print()">Print / Save as PDF</button>
+    </nav>
+    <main></main>
+    <script>
+      $("main").innerHTML =
+        "<h1>" +
+        person.name +
+        "</h1><strong>Frontend Engineer · React &amp; React Native</strong>" +
+        '<aside><span>Indonesia · Open to relocation</span><a href="mailto:' +
+        person.email +
+        '">' +
+        person.email +
+        '</a><a href="' +
+        person.linkedin +
+        '">LinkedIn</a><a href="' +
+        person.github +
+        '">GitHub</a></aside>' +
+        "<p>" +
+        bio +
+        "</p><h2>Professional experience</h2>" +
+        career
+          .map(
+            (c) =>
+              "<article><header><h3>" +
+              c.name +
+              " · " +
+              c.role +
+              "</h3><time>" +
+              c.period +
+              " · " +
+              c.place +
+              "</time></header><p>" +
+              c.body +
+              "</p></article>",
+          )
+          .join("") +
+        "<h2>Technical skills</h2>" +
+        skills
+          .slice(0, 2)
+          .map(
+            (s) =>
+              "<p><b>" + s.label + "</b> &nbsp; " + s.list.join(", ") + "</p>",
+          )
+          .join("") +
+        "<h2>Education and languages</h2><p><b>" +
+        skills[2].list[0] +
+        "</b> · " +
+        skills[2].list[2] +
+        "<br>" +
+        skills[2].list[1] +
+        "</p><p>" +
+        skills[3].list.join(" &nbsp; / &nbsp; ") +
+        "</p>" +
+        "<h2>Independent projects</h2>" +
+        projects
+          .map(
+            (p) =>
+              '<article><h3><a href="' +
+              p.link +
+              '">' +
+              p.name +
+              "</a> · " +
+              p.type +
+              "</h3><p>" +
+              p.body +
+              " " +
+              p.stats
+                .map((s) => "<b>" + s[0] + "</b> " + s[1].toLowerCase())
+                .join(" and ") +
+              ".</p></article>",
+          )
+          .join("");
+    </script>
+  </body>
+</html>
